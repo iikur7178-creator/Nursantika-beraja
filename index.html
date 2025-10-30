@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sistem Informasi Profil</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h2>Sistem Informasi Profil</h2>
+    <form id="profileForm">
+      <label for="name">Nama Lengkap</label>
+      <input type="text" id="name" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required />
+
+      <label for="dob">Tanggal Lahir</label>
+      <input type="date" id="dob" required />
+
+      <label for="address">Alamat</label>
+      <textarea id="address" rows="3" required></textarea>
+
+      <button type="submit">Simpan Profil</button>
+    </form>
+
+    <div class="profile-output" id="profileOutput" style="display: none;">
+      <h3>Data Profil:</h3>
+      <p><strong>Nama:</strong> <span id="outName"></span></p>
+      <p><strong>Email:</strong> <span id="outEmail"></span></p>
+      <p><strong>Tanggal Lahir:</strong> <span id="outDOB"></span></p>
+      <p><strong>Alamat:</strong> <span id="outAddress"></span></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  padding: 20px;
+}
+
+h2 {
+  text-align: center;
+  color: #333;
+}
+
+.container {
+  max-width: 500px;
+  background: white;
+  padding: 20px;
+  margin: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 15px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.profile-output {
+  margin-top: 30px;
+  background: #e9ecef;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.profile-output p {
+  margin: 5px 0;
+}
+const form = document.getElementById('profileForm');
+const profileOutput = document.getElementById('profileOutput');
+
+const outName = document.getElementById('outName');
+const outEmail = document.getElementById('outEmail');
+const outDOB = document.getElementById('outDOB');
+const outAddress = document.getElementById('outAddress');
+
+// Load data dari localStorage saat halaman dimuat
+window.onload = function () {
+  const savedProfile = JSON.parse(localStorage.getItem('userProfile'));
+  if (savedProfile) {
+    showProfile(savedProfile);
+  }
+};
+
+// Fungsi untuk menampilkan data
+function showProfile(data) {
+  outName.textContent = data.name;
+  outEmail.textContent = data.email;
+  outDOB.textContent = data.dob;
+  outAddress.textContent = data.address;
+  profileOutput.style.display = 'block';
+}
+
+// Handle submit form
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const profileData = {
+    name: document.getElementById('name').value,
+    email: document.getElementById('email').value,
+    dob: document.getElementById('dob').value,
+    address: document.getElementById('address').value,
+  };
+
+  // Simpan ke localStorage
+  localStorage.setItem('userProfile', JSON.stringify(profileData));
+
+  // Tampilkan data
+  showProfile(profileData);
+  
+  // Reset form
+  form.reset();
+});
