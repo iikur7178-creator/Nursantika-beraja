@@ -1,143 +1,281 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sistem Informasi Profil</title>
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ====== CSS ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* Navigasi */
+    .navbar {
+      background: #004aad;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar ul {
+      display: flex;
+      list-style: none;
+    }
+
+    .navbar ul li {
+      margin-left: 20px;
+    }
+
+    .navbar ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .navbar ul li a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                  url('https://source.unsplash.com/1600x900/?technology,office') center/cover no-repeat;
+      height: 100vh;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 2.5em;
+    }
+
+    .hero p {
+      margin-top: 10px;
+      font-size: 1.1em;
+    }
+
+    .hero button {
+      margin-top: 20px;
+      padding: 10px 25px;
+      background: #ffcc00;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .hero button:hover {
+      background: #ffaa00;
+    }
+
+    /* Profil Section */
+    .profil {
+      padding: 100px 50px;
+      background: #f9f9f9;
+      text-align: center;
+    }
+
+    .profil-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .profil-img {
+      width: 200px;
+      border-radius: 50%;
+    }
+
+    .profil-info {
+      max-width: 500px;
+      text-align: left;
+    }
+
+    .profil-info button {
+      margin-top: 10px;
+      padding: 8px 20px;
+      background: #004aad;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .profil-info button:hover {
+      background: #003580;
+    }
+
+    /* Kontak Section */
+    .kontak {
+      padding: 100px 50px;
+      background: #004aad;
+      color: white;
+      text-align: center;
+    }
+
+    .kontak form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .kontak input, .kontak textarea {
+      width: 80%;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    .kontak button {
+      background: #ffcc00;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .kontak button:hover {
+      background: #ffaa00;
+    }
+
+    /* Footer */
+    footer {
+      background: #002c70;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    /* Responsif */
+    @media (max-width: 768px) {
+      .profil-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .profil-info {
+        text-align: center;
+      }
+
+      .navbar {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
 </head>
 <body>
+  <!-- ====== HTML ====== -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">Sistem Profil</h1>
+      <ul>
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <div class="container">
-    <h2>Sistem Informasi Profil</h2>
-    <form id="profileForm">
-      <label for="name">Nama Lengkap</label>
-      <input type="text" id="name" required />
-
-      <label for="email">Email</label>
-      <input type="email" id="email" required />
-
-      <label for="dob">Tanggal Lahir</label>
-      <input type="date" id="dob" required />
-
-      <label for="address">Alamat</label>
-      <textarea id="address" rows="3" required></textarea>
-
-      <button type="submit">Simpan Profil</button>
-    </form>
-
-    <div class="profile-output" id="profileOutput" style="display: none;">
-      <h3>Data Profil:</h3>
-      <p><strong>Nama:</strong> <span id="outName"></span></p>
-      <p><strong>Email:</strong> <span id="outEmail"></span></p>
-      <p><strong>Tanggal Lahir:</strong> <span id="outDOB"></span></p>
-      <p><strong>Alamat:</strong> <span id="outAddress"></span></p>
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h2>Selamat Datang di Sistem Informasi Profil</h2>
+      <p>Tempat menampilkan data profil secara digital dan informatif.</p>
+      <button onclick="scrollToProfil()">Lihat Profil</button>
     </div>
-  </div>
+  </section>
 
-  <script src="script.js"></script>
+  <!-- Profil Section -->
+  <section id="profil" class="profil">
+    <h2>Profil Singkat</h2>
+    <div class="profil-container">
+      <img src="https://via.placeholder.com/200" alt="Foto Profil" class="profil-img">
+      <div class="profil-info">
+        <h3 id="nama">Nursantikaberaja</h3>
+        <p id="deskripsi">
+          Uang adalah segalanya  dan gua tak bisa hidup tanpa uang.
+        </p>
+        <button onclick="ubahProfil()">Ubah Profil</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak Section -->
+  <section id="kontak" class="kontak">
+    <h2>Hubungi Kami</h2>
+    <form id="formKontak" onsubmit="kirimPesan(event)">
+      <input type="text" id="namaKontak" placeholder="Nama" required>
+      <input type="email" id="emailKontak" placeholder="Email" required>
+      <textarea id="pesanKontak" placeholder="Pesan Anda..." required></textarea>
+      <button type="submit">Kirim</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Sistem Informasi Profil - All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // ====== JavaScript ======
+
+    // Scroll ke bagian profil
+    function scrollToProfil() {
+      document.getElementById('profil').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Fungsi ubah profil
+    function ubahProfil() {
+      const namaBaru = prompt("Masukkan nama baru:");
+      const deskripsiBaru = prompt("Masukkan deskripsi baru:");
+
+      if (namaBaru && deskripsiBaru) {
+        document.getElementById('nama').textContent = namaBaru;
+        document.getElementById('deskripsi').textContent = deskripsiBaru;
+        alert("Profil berhasil diperbarui!");
+      } else {
+        alert("Perubahan dibatalkan.");
+      }
+    }
+
+    // Fungsi kirim pesan
+    function kirimPesan(event) {
+      event.preventDefault();
+      const nama = document.getElementById('namaKontak').value;
+      const email = document.getElementById('emailKontak').value;
+      const pesan = document.getElementById('pesanKontak').value;
+
+      if (nama && email && pesan) {
+        alert(`Terima kasih, ${nama}! Pesan Anda telah terkirim.`);
+        document.getElementById('formKontak').reset();
+      } else {
+        alert("Harap isi semua kolom!");
+      }
+    }
+  </script>
 </body>
 </html>
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f6f8;
-  padding: 20px;
-}
-
-h2 {
-  text-align: center;
-  color: #333;
-}
-
-.container {
-  max-width: 500px;
-  background: white;
-  padding: 20px;
-  margin: auto;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
-}
-
-label {
-  display: block;
-  margin-top: 10px;
-  font-weight: bold;
-}
-
-input, textarea {
-  width: 100%;
-  padding: 8px;
-  margin-top: 5px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-}
-
-button {
-  margin-top: 15px;
-  padding: 10px 15px;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-button:hover {
-  background-color: #0056b3;
-}
-
-.profile-output {
-  margin-top: 30px;
-  background: #e9ecef;
-  padding: 15px;
-  border-radius: 8px;
-}
-
-.profile-output p {
-  margin: 5px 0;
-}
-const form = document.getElementById('profileForm');
-const profileOutput = document.getElementById('profileOutput');
-
-const outName = document.getElementById('outName');
-const outEmail = document.getElementById('outEmail');
-const outDOB = document.getElementById('outDOB');
-const outAddress = document.getElementById('outAddress');
-
-// Load data dari localStorage saat halaman dimuat
-window.onload = function () {
-  const savedProfile = JSON.parse(localStorage.getItem('userProfile'));
-  if (savedProfile) {
-    showProfile(savedProfile);
-  }
-};
-
-// Fungsi untuk menampilkan data
-function showProfile(data) {
-  outName.textContent = data.name;
-  outEmail.textContent = data.email;
-  outDOB.textContent = data.dob;
-  outAddress.textContent = data.address;
-  profileOutput.style.display = 'block';
-}
-
-// Handle submit form
-form.addEventListener('submit', function (e) {
-  e.preventDefault();
-
-  const profileData = {
-    name: document.getElementById('name').value,
-    email: document.getElementById('email').value,
-    dob: document.getElementById('dob').value,
-    address: document.getElementById('address').value,
-  };
-
-  // Simpan ke localStorage
-  localStorage.setItem('userProfile', JSON.stringify(profileData));
-
-  // Tampilkan data
-  showProfile(profileData);
-  
-  // Reset form
-  form.reset();
-});
